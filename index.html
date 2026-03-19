@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="NovaBuy — Premium online shopping for electronics, fashion, and lifestyle. Free shipping, easy returns, and stunning deals.">
+  <title>NovaBuy — Premium Online Shopping</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- jsPDF for invoice generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header class="header" id="header">
+    <div class="header__inner">
+      <a href="#" class="logo">Nova<span>Buy</span></a>
+      <nav class="nav">
+        <a href="#offers" class="nav__link">Offers</a>
+        <a href="#products" class="nav__link">Shop</a>
+        <a href="#features" class="nav__link">Features</a>
+        <a href="#" class="nav__link">About</a>
+        <button class="cart-btn" id="cartToggle" aria-label="Open cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          Cart
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero" id="hero">
+    <div class="hero__orb hero__orb--1"></div>
+    <div class="hero__orb hero__orb--2"></div>
+    <div class="hero__orb hero__orb--3"></div>
+    <div class="hero__content">
+      <div class="hero__badge">
+        <span class="hero__badge-dot"></span>
+        New Collection 2026
+      </div>
+      <h1 class="hero__title">
+        Shop the <span class="gradient-text">Future</span> of Style
+      </h1>
+      <p class="hero__subtitle">
+        Discover premium products curated for the modern lifestyle. 
+        From cutting-edge tech to timeless accessories — all in one place.
+      </p>
+      <div class="hero__actions">
+        <a href="#products" class="btn btn--primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          Explore Products
+        </a>
+        <a href="#features" class="btn btn--outline">Learn More</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== STATS ========== -->
+  <div class="stats">
+    <div class="stat reveal">
+      <div class="stat__value" data-count="12000">0</div>
+      <div class="stat__label">Happy Customers</div>
+    </div>
+    <div class="stat reveal reveal-delay-1">
+      <div class="stat__value" data-count="350">0</div>
+      <div class="stat__label">Premium Products</div>
+    </div>
+    <div class="stat reveal reveal-delay-2">
+      <div class="stat__value" data-count="98">0</div>
+      <div class="stat__label">% Satisfaction</div>
+    </div>
+    <div class="stat reveal reveal-delay-3">
+      <div class="stat__value" data-count="24">0</div>
+      <div class="stat__label">Global Locations</div>
+    </div>
+  </div>
+
+  <!-- ========== OFFERS ========== -->
+  <section class="section" id="offers" style="padding-bottom: 40px;">
+    <div class="section__header reveal">
+      <span class="section__tag">✦ Limited Time</span>
+      <h2 class="section__title">Exclusive Offers</h2>
+      <p class="section__desc">Grab these amazing deals before they are gone!</p>
+    </div>
+    <div class="offers-grid">
+      <div class="promo-banner promo-banner--1 reveal" onclick="document.querySelector('#products').scrollIntoView({behavior: 'smooth'})">
+        <div class="promo-banner__content">
+          <h3>Summer Cosmetics Sale</h3>
+          <p>Up to 50% Off on Premium Beauty</p>
+          <button class="btn btn--sm btn--primary">Shop Now</button>
+        </div>
+      </div>
+      <div class="promo-banner promo-banner--2 reveal reveal-delay-2" onclick="document.querySelector('#products').scrollIntoView({behavior: 'smooth'})">
+        <div class="promo-banner__content">
+          <h3>Tech Upgrades</h3>
+          <p>Flat ₹2000 off on Audio & Accessories</p>
+          <button class="btn btn--sm btn--outline">View Deals</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PRODUCTS ========== -->
+  <section class="section" id="products">
+    <div class="section__header reveal">
+      <span class="section__tag">✦ Our Collection</span>
+      <h2 class="section__title">Trending Products</h2>
+      <p class="section__desc">Handpicked for you — only the best, most innovative products make it here.</p>
+    </div>
+    <div class="categories reveal" id="categoryFilters">
+      <button class="cat-btn active" data-cat="all">All</button>
+      <button class="cat-btn" data-cat="electronics">Electronics</button>
+      <button class="cat-btn" data-cat="fashion">Fashion</button>
+      <button class="cat-btn" data-cat="beauty">Beauty</button>
+      <button class="cat-btn" data-cat="accessories">Accessories</button>
+    </div>
+    <div class="products-grid" id="productsGrid">
+      <!-- JS will render products here -->
+    </div>
+  </section>
+
+  <!-- ========== FEATURES ========== -->
+  <section class="section" id="features">
+    <div class="section__header reveal">
+      <span class="section__tag">✦ Why Choose Us</span>
+      <h2 class="section__title">The NovaBuy Difference</h2>
+      <p class="section__desc">We're not just a store — we're a lifestyle experience.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-card__icon feature-card__icon--purple">🚀</div>
+        <h3 class="feature-card__title">Lightning Fast Delivery</h3>
+        <p class="feature-card__desc">Free express shipping on all orders over ₹999. Get your items within 24-48 hours nationwide.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="feature-card__icon feature-card__icon--teal">🛡️</div>
+        <h3 class="feature-card__title">Secure Payments</h3>
+        <p class="feature-card__desc">Bank-grade encryption for every transaction. We support UPI, cards, net banking, and wallets.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="feature-card__icon feature-card__icon--pink">↩️</div>
+        <h3 class="feature-card__title">Easy Returns</h3>
+        <p class="feature-card__desc">30-day hassle-free return policy. No questions asked — your satisfaction is our priority.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-3">
+        <div class="feature-card__icon feature-card__icon--amber">⭐</div>
+        <h3 class="feature-card__title">Premium Quality</h3>
+        <p class="feature-card__desc">Every product is verified for quality. We partner only with trusted, top-rated brands.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div>
+        <a href="#" class="logo">Nova<span>Buy</span></a>
+        <p class="footer__brand-desc">Your one-stop destination for premium products at unbeatable prices. Shop with confidence.</p>
+      </div>
+      <div>
+        <h4 class="footer__heading">Shop</h4>
+        <a href="#products" class="footer__link">Electronics</a>
+        <a href="#products" class="footer__link">Fashion</a>
+        <a href="#products" class="footer__link">Accessories</a>
+        <a href="#products" class="footer__link">New Arrivals</a>
+      </div>
+      <div>
+        <h4 class="footer__heading">Company</h4>
+        <a href="#" class="footer__link">About Us</a>
+        <a href="#" class="footer__link">Careers</a>
+        <a href="#" class="footer__link">Blog</a>
+        <a href="#" class="footer__link">Press</a>
+      </div>
+      <div>
+        <h4 class="footer__heading">Support</h4>
+        <a href="#" class="footer__link">Help Center</a>
+        <a href="#" class="footer__link">Shipping Info</a>
+        <a href="#" class="footer__link">Returns</a>
+        <a href="#" class="footer__link">Contact Us</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>&copy; 2026 NovaBuy. All rights reserved.</span>
+      <span>Made with ♥ for smart shoppers</span>
+    </div>
+  </footer>
+
+  <!-- ========== CART DRAWER ========== -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer__header">
+      <h2 class="cart-drawer__title">Your Cart</h2>
+      <button class="cart-drawer__close" id="cartClose" aria-label="Close cart">&times;</button>
+    </div>
+    <div class="cart-drawer__items" id="cartItems">
+      <div class="cart-drawer__empty" id="cartEmpty">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+        </svg>
+        <p>Your cart is empty</p>
+        <button class="btn btn--sm btn--primary" id="cartEmptyShop">Start Shopping</button>
+      </div>
+    </div>
+    <div class="cart-drawer__footer" id="cartFooter" style="display:none;">
+      <div class="cart-summary__row">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">₹0</span>
+      </div>
+      <div class="cart-summary__row">
+        <span>Shipping</span>
+        <span id="cartShipping">Free</span>
+      </div>
+      <div class="cart-summary__row cart-summary__row--total">
+        <span>Total</span>
+        <span id="cartTotal">₹0</span>
+      </div>
+      <button class="btn btn--primary btn--full" id="checkoutBtn" style="margin-top:18px;">
+        Proceed to Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- ========== CHECKOUT MODAL ========== -->
+  <div class="modal-overlay" id="checkoutModal">
+    <div class="modal">
+      <div class="modal__header">
+        <h2 class="modal__title">Checkout</h2>
+        <button class="modal__close" id="checkoutClose" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal__body">
+        <form id="checkoutForm" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="fullName">Full Name</label>
+            <input class="form-input" id="fullName" type="text" placeholder="John Doe" required />
+            <div class="form-error" id="fullNameError">Please enter your full name</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="email">Email Address</label>
+            <input class="form-input" id="email" type="email" placeholder="john@example.com" required />
+            <div class="form-error" id="emailError">Please enter a valid email</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="phone">Phone Number</label>
+            <input class="form-input" id="phone" type="tel" placeholder="+91 98765 43210" required />
+            <div class="form-error" id="phoneError">Please enter a valid phone number</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="address">Delivery Address</label>
+            <input class="form-input" id="address" type="text" placeholder="123 Street, City, State" required />
+            <div class="form-error" id="addressError">Please enter your delivery address</div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="pincode">Pincode</label>
+              <input class="form-input" id="pincode" type="text" placeholder="600001" required />
+              <div class="form-error" id="pincodeError">Enter a valid pincode</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="payment">Payment Method</label>
+              <select class="form-select" id="payment" required>
+                <option value="">Select</option>
+                <option value="upi">UPI</option>
+                <option value="card">Credit / Debit Card</option>
+                <option value="cod">Cash on Delivery</option>
+                <option value="netbanking">Net Banking</option>
+              </select>
+              <div class="form-error" id="paymentError">Select a payment method</div>
+            </div>
+          </div>
+          <button class="btn btn--primary btn--full" type="submit" id="placeOrderBtn">
+            🛒 Place Order
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== SUCCESS SCREEN ========== -->
+  <div class="success-screen" id="successScreen">
+    <div class="success__content">
+      <div class="success__check">
+        <svg viewBox="0 0 100 100" fill="none">
+          <circle class="success__check-circle" cx="50" cy="50" r="45" stroke="#22c55e" stroke-width="4"/>
+          <path class="success__check-mark" d="M30 52 L44 66 L72 38" stroke="#22c55e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h2 class="success__title">Order Placed Successfully! 🎉</h2>
+      <p class="success__msg">Thank you for shopping with NovaBuy. Your order is being processed and will be delivered soon.</p>
+      <div class="success__order-id" id="orderId">Order #NB-000000</div>
+      <div class="success__actions">
+        <button class="btn btn--success" id="downloadInvoice">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Download Invoice
+        </button>
+        <button class="btn btn--outline" id="continueShopping">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== TOASTS ========== -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

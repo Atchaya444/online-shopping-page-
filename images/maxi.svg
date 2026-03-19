@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141e30" />
+      <stop offset="100%" stop-color="#243b55" />
+    </linearGradient>
+    <linearGradient id="fabric" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff7eb3" />
+      <stop offset="100%" stop-color="#ff758c" />
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)" />
+  
+  <g transform="translate(300, 200)">
+    <!-- Shadow -->
+    <ellipse cx="0" cy="280" rx="120" ry="20" fill="rgba(0,0,0,0.5)" filter="blur(10px)"/>
+    
+    <!-- Dress silhouette -->
+    <path d="M-30,-80 L30,-80 L40,0 C60,40 120,150 140,260 C140,280 -140,280 -140,260 C-120,150 -60,40 -40,0 Z" fill="url(#fabric)" opacity="0.9"/>
+    
+    <!-- Folds & Highlights -->
+    <path d="M-20,0 Q-40,100 -80,260" stroke="white" stroke-width="4" fill="none" opacity="0.2"/>
+    <path d="M20,0 Q40,100 80,260" stroke="#000" stroke-width="4" fill="none" opacity="0.1"/>
+    <path d="M0,-80 Q0,0 0,260" stroke="white" stroke-width="6" fill="none" opacity="0.15"/>
+    
+    <!-- Belt -->
+    <rect x="-35" y="-5" width="70" height="12" rx="4" fill="#ffd700" opacity="0.8"/>
+  </g>
+</svg>
